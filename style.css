@@ -1,0 +1,256 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #333;
+}
+
+.tagline {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    padding: 10px 24px;
+    text-decoration: none;
+    color: #555;
+    border-radius: 25px;
+    transition: all 0.3s;
+}
+
+.nav-link:hover {
+    background: #f0f0f0;
+}
+
+.nav-link.active {
+    background: #667eea;
+    color: white;
+}
+
+.page {
+    display: none;
+}
+
+.page.active-page {
+    display: block;
+}
+
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.card {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.card span {
+    font-size: 2em;
+    display: block;
+    margin-top: 10px;
+}
+
+.add-task form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 16px;
+}
+
+input, select, button {
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+}
+
+button {
+    background: #667eea;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+button:hover {
+    background: #5a67d8;
+    transform: translateY(-2px);
+}
+
+.error-message {
+    color: #e53e3e;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+#task-list, #all-tasks-list, #categories-list {
+    list-style: none;
+    margin-top: 20px;
+}
+
+#task-list li, #all-tasks-list li, #categories-list li {
+    background: #f8f9fa;
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s;
+}
+
+#task-list li:hover, #all-tasks-list li:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.task-info {
+    flex-grow: 1;
+}
+
+.task-title {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.task-category {
+    display: inline-block;
+    background: #e2e8f0;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    margin-left: 10px;
+}
+
+.task-deadline {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+}
+
+.completed-task {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.task-actions button {
+    padding: 6px 12px;
+    margin-left: 8px;
+    font-size: 12px;
+}
+
+.delete-btn {
+    background: #e53e3e;
+}
+
+.delete-btn:hover {
+    background: #c53030;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.filter-btn {
+    background: #e2e8f0;
+    color: #333;
+}
+
+.filter-btn.active {
+    background: #667eea;
+    color: white;
+}
+
+.add-category {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+#categories-list li {
+    justify-content: space-between;
+}
+
+.delete-category {
+    background: #e53e3e;
+    padding: 6px 12px;
+}
+
+.profile-info {
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.profile-info p {
+    margin: 15px 0;
+    font-size: 1.1em;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 16px;
+    }
+    
+    .stats-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .add-task form {
+        flex-direction: column;
+    }
+    
+    #task-list li, #all-tasks-list li {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .task-actions {
+        margin-top: 10px;
+    }
+}

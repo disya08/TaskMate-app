@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMate — менеджер задач</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤝 TaskMate</h1>
+            <p class="tagline">Ваш помощник в управлении задачами</p>
+            <nav>
+                <a href="#" class="nav-link active" data-page="dashboard">📊 Панель</a>
+                <a href="#" class="nav-link" data-page="tasks">✅ Все задачи</a>
+                <a href="#" class="nav-link" data-page="categories">🏷️ Категории</a>
+                <a href="#" class="nav-link" data-page="profile">👤 Профиль</a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Страница Панель (Dashboard) -->
+            <div id="dashboard-page" class="page active-page">
+                <section class="stats">
+                    <h2>Статистика</h2>
+                    <div class="stats-cards">
+                        <div class="card">📋 Всего: <span id="total-count">0</span></div>
+                        <div class="card">✅ Выполнено: <span id="completed-count">0</span></div>
+                        <div class="card">⏳ Активных: <span id="active-count">0</span></div>
+                        <div class="card">⚠️ Просрочено: <span id="overdue-count">0</span></div>
+                    </div>
+                </section>
+
+                <section class="add-task">
+                    <h2>➕ Новая задача</h2>
+                    <form id="task-form">
+                        <input type="text" id="task-title" placeholder="Название задачи" required>
+                        <select id="task-category">
+                            <option value="Работа">Работа</option>
+                            <option value="Учеба">Учеба</option>
+                            <option value="Личное">Личное</option>
+                            <option value="Дом">Дом</option>
+                        </select>
+                        <input type="date" id="task-deadline" required>
+                        <button type="submit">Добавить</button>
+                    </form>
+                    <div id="form-error" class="error-message"></div>
+                </section>
+
+                <section class="current-tasks">
+                    <h2>📌 Актуальные задачи</h2>
+                    <ul id="task-list"></ul>
+                </section>
+            </div>
+
+            <!-- Страница Все задачи -->
+            <div id="tasks-page" class="page">
+                <h2>Все задачи</h2>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">Все</button>
+                    <button class="filter-btn" data-filter="active">Активные</button>
+                    <button class="filter-btn" data-filter="completed">Выполненные</button>
+                </div>
+                <ul id="all-tasks-list"></ul>
+            </div>
+
+            <!-- Страница Категории -->
+            <div id="categories-page" class="page">
+                <h2>Управление категориями</h2>
+                <div class="add-category">
+                    <input type="text" id="new-category-name" placeholder="Название категории">
+                    <button id="add-category-btn">➕ Добавить категорию</button>
+                </div>
+                <ul id="categories-list"></ul>
+            </div>
+
+            <!-- Страница Профиль -->
+            <div id="profile-page" class="page">
+                <h2>Настройки профиля</h2>
+                <div class="profile-info">
+                    <p><strong>👤 Имя:</strong> <span id="profile-name">Пользователь TaskMate</span></p>
+                    <p><strong>📧 Email:</strong> user@taskmate.ru</p>
+                    <button id="edit-profile-btn">Редактировать профиль</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
